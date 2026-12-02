@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Способи зберігання тепла в приміщеннях | Проєкт 8 клас</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Comfortaa:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #e85d04;
+            --primary-dark: #dc2f02;
+            --secondary: #f48c06;
+            --accent: #ffba08;
+            --bg: #fff8f0;
+            --card: #ffffff;
+            --text: #2b2d42;
+            --text-light: #4a4e69;
+            --success: #2a9d8f;
+            --blue: #457b9d;
+            --shadow: 0 10px 30px rgba(232, 93, 4, 0.12);
+            --radius: 20px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header / Hero */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ff9a3c 0%, #e85d04 40%, #dc2f02 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            padding: 2rem;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 70%);
+            top: -200px;
+            right: -200px;
+            border-radius: 50%;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255,186,8,0.2) 0%, transparent 70%);
+            bottom: -100px;
+            left: -100px;
+            border-radius: 50%;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .hero h1 {
+            font-family: 'Comfortaa', cursive;
+            font-size: clamp(2.2rem, 5vw, 3.5rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            opacity: 0.95;
+            max-width: 600px;
+            margin: 0 auto 2.5rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: white;
+            color: var(--primary-dark);
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+        }
+
+        /* Navigation */
+        nav {
+            position: sticky;
+            top: 0;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+            z-index: 100;
+            padding: 0.8rem 0;
+        }
+
+        .nav-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            padding: 0 1rem;
+        }
+
+        .nav-link {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 0.6rem 1.2rem;
+            border-radius: 50px;
+            transition: all 0.25s;
+            font-size: 0.95rem;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Sections */
+        section {
+            padding: 5rem 1.5rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-family: 'Comfortaa', cursive;
+            font-size: 2.2rem;
+            color: var(--primary-dark);
+            margin-bottom: 0.8rem;
+        }
+
+        .section-title p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Cards */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.8rem;
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid rgba(232, 93, 4, 0.08);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(232, 93, 4, 0.18);
+        }
+
+        .card-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 1.3rem;
+            color: white;
+        }
+
+        .card h3 {
+            font-size: 1.35rem;
+            margin-bottom: 0.8rem;
+            color: var(--text);
+        }
+
+        .card p {
+            color: var(--text-light);
+            font-size: 1rem;
+        }
+
+        .card .percent {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: var(--accent);
+            color: var(--text);
+            font-weight: 800;
+            font-size: 0.9rem;
+            padding: 0.3rem 0.8rem;
+            border-radius: 50px;
+        }
+
+        /* Info blocks */
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        @media (max-width: 768px) {
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .info-text h3 {
+            font-size: 1.6rem;
+            color: var(--primary-dark);
+            margin-bottom: 1rem;
+        }
+
+        .info-text ul {
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .info-text li {
+            padding: 0.6rem 0;
+            padding-left: 1.8rem;
+            position: relative;
+            color: var(--text-light);
+        }
+
+        .info-text li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--success);
+            font-weight: bold;
+        }
+
+        .visual-box {
+            background: linear-gradient(145deg, #fff5eb, #ffe8cc);
+            border-radius: var(--radius);
+            padding: 2.5rem;
+            text-align: center;
+            border: 2px dashed var(--secondary);
+        }
+
+        .visual-box .big-number {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--primary-dark);
+            line-height: 1;
+        }
+
+        .visual-box .label {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin-top: 0.5rem;
+        }
+
+        /* Methods section special */
+        .method {
+            display: flex;
+            gap: 2rem;
+            align-items: flex-start;
+            margin-bottom: 2.5rem;
+            background: white;
+            padding: 2rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .method-num {
+            flex-shrink: 0;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 800;
+        }
+
+        .method-content h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.6rem;
+            color: var(--text);
+        }
+
+        .method-content p {
+            color: var(--text-light);
+        }
+
+        @media (max-width: 600px) {
+            .method {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+
+        /* Tips */
+        .tips {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .tip {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            border-left: 5px solid var(--primary);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .tip h4 {
+            color: var(--primary-dark);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        /* Quiz */
+        .quiz-container {
+            background: white;
+            border-radius: var(--radius);
+            padding: 2.5rem;
+            box-shadow: var(--shadow);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .quiz-question {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--text);
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .quiz-option {
+            padding: 1rem 1.3rem;
+            border: 2px solid #eee;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.25s;
+            font-weight: 600;
+            background: #fafafa;
+        }
+
+        .quiz-option:hover {
+            border-color: var(--secondary);
+            background: #fff8f0;
+        }
+
+        .quiz-option.correct {
+            border-color: var(--success);
+            background: #e8f5f3;
+            color: var(--success);
+        }
+
+        .quiz-option.wrong {
+            border-color: #e63946;
+            background: #fde8ea;
+            color: #e63946;
+        }
+
+        .quiz-result {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            border-radius: 12px;
+            text-align: center;
+            font-weight: 700;
+            display: none;
+        }
+
+        .quiz-result.show {
+            display: block;
+        }
+
+        .quiz-nav {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+            gap: 1rem;
+        }
+
+        .quiz-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.8rem;
+            border-radius: 50px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.25s;
+        }
+
+        .quiz-btn:hover {
+            background: var(--primary-dark);
+        }
+
+        .quiz-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Conclusion */
+        .conclusion {
+            background: linear-gradient(135deg, #2a9d8f, #264653);
+            color: white;
+            border-radius: var(--radius);
+            padding: 3rem;
+            text-align: center;
+        }
+
+        .conclusion h2 {
+            font-family: 'Comfortaa', cursive;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .conclusion p {
+            font-size: 1.15rem;
+            opacity: 0.95;
+            max-width: 700px;
+            margin: 0 auto 1.5rem;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2.5rem 1rem;
+            background: #2b2d42;
+            color: rgba(255,255,255,0.7);
+            font-size: 0.95rem;
+        }
+
+        footer strong {
+            color: white;
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Progress bar for losses */
+        .loss-bar {
+            margin: 1.5rem 0;
+        }
+
+        .loss-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+            gap: 1rem;
+        }
+
+        .loss-label {
+            width: 120px;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .loss-track {
+            flex: 1;
+            height: 28px;
+            background: #f0f0f0;
+            border-radius: 50px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .loss-fill {
+            height: 100%;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 12px;
+            color: white;
+            font-weight: 700;
+            font-size: 0.85rem;
+            transition: width 1.2s ease;
+        }
+
+        .loss-walls { background: linear-gradient(90deg, #e85d04, #dc2f02); }
+        .loss-windows { background: linear-gradient(90deg, #f48c06, #e85d04); }
+        .loss-ceiling { background: linear-gradient(90deg, #ffba08, #f48c06); }
+        .loss-floor { background: linear-gradient(90deg, #2a9d8f, #457b9d); }
+    </style>
+</head>
+<body>
+    <!-- Hero -->
+    <header class="hero" id="home">
+        <div class="hero-content">
+            <div class="badge">📘 Навчальний проєкт • 8 клас • Фізика</div>
+            <h1>Способи зберігання тепла<br>в приміщеннях</h1>
+            <p>Дізнайся, як тепло «тікає» з дому та які прості й ефективні способи допоможуть зберегти його всередині</p>
+            <a href="#vtraty" class="btn">Почати дослідження →</a>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="#home" class="nav-link">Головна</a>
+            <a href="#vtraty" class="nav-link">Втрати тепла</a>
+            <a href="#metody" class="nav-link">Способи збереження</a>
+            <a href="#porady" class="nav-link">Поради</a>
+            <a href="#test" class="nav-link">Перевірка знань</a>
+            <a href="#vysnovok" class="nav-link">Висновок</a>
+        </div>
+    </nav>
+
+    <!-- Heat losses -->
+    <section id="vtraty">
+        <div class="section-title fade-in">
+            <h2>Куди зникає тепло?</h2>
+            <p>Більша частина тепла, яке ми створюємо для обігріву, просто «витікає» з приміщення через різні конструкції</p>
+        </div>
+
+        <div class="cards">
+            <div class="card fade-in">
+                <div class="percent">35–50%</div>
+                <div class="card-icon">🧱</div>
+                <h3>Стіни</h3>
+                <p>Найбільші втрати тепла відбуваються через зовнішні стіни. Особливо, якщо вони тонкі або з матеріалів з високою теплопровідністю.</p>
+            </div>
+            <div class="card fade-in">
+                <div class="percent">~30%</div>
+                <div class="card-icon">🪟</div>
+                <h3>Вікна та двері</h3>
+                <p>Старі вікна з однією рамою та щілини в дверях — справжні «дірки» для тепла. Через них тікає майже третина енергії.</p>
+            </div>
+            <div class="card fade-in">
+                <div class="percent">~15%</div>
+                <div class="card-icon">🏠</div>
+                <h3>Стеля та дах</h3>
+                <p>Тепле повітря піднімається вгору (конвекція). Якщо дах або горище погано утеплені — тепло йде в небо.</p>
+            </div>
+            <div class="card fade-in">
+                <div class="percent">~15%</div>
+                <div class="card-icon">🪵</div>
+                <h3>Підлога</h3>
+                <p>Через холодну підлогу також втрачається тепло, особливо якщо під нею холодний підвал або ґрунт.</p>
+            </div>
+        </div>
+
+        <div class="fade-in" style="margin-top: 3.5rem;">
+            <h3 style="text-align:center; margin-bottom:1.5rem; color:var(--primary-dark);">Розподіл тепловтрат у типовому будинку</h3>
+            <div class="loss-bar">
+                <div class="loss-item">
+                    <div class="loss-label">Стіни</div>
+                    <div class="loss-track"><div class="loss-fill loss-walls" style="width:0%" data-width="45%">45%</div></div>
+                </div>
+                <div class="loss-item">
+                    <div class="loss-label">Вікна/двері</div>
+                    <div class="loss-track"><div class="loss-fill loss-windows" style="width:0%" data-width="30%">30%</div></div>
+                </div>
+                <div class="loss-item">
+                    <div class="loss-label">Стеля</div>
+                    <div class="loss-track"><div class="loss-fill loss-ceiling" style="width:0%" data-width="15%">15%</div></div>
+                </div>
+                <div class="loss-item">
+                    <div class="loss-label">Підлога</div>
+                    <div class="loss-track"><div class="loss-fill loss-floor" style="width:0%" data-width="10%">10%</div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Methods -->
+    <section id="metody" style="background: #fff5eb; border-radius: 40px; margin: 0 1rem; max-width: 1200px;">
+        <div class="section-title fade-in">
+            <h2>Способи зберігання тепла</h2>
+            <p>Основні методи, які допомагають зменшити тепловтрати та зберегти енергію</p>
+        </div>
+
+        <div class="method fade-in">
+            <div class="method-num">1</div>
+            <div class="method-content">
+                <h3>Утеплення стін</h3>
+                <p>Зовнішнє або внутрішнє утеплення мінеральною ватою, пінополістиролом (пінопластом) або сучасними теплоізоляційними матеріалами. Це найефективніший спосіб зменшити втрати через стіни. Спеціальне теплозахисне покриття також значно покращує ситуацію.</p>
+            </div>
+        </div>
+
+        <div class="method fade-in">
+            <div class="method-num">2</div>
+            <div class="method-content">
+                <h3>Сучасні вікна — склопакети</h3>
+                <p>Заміна старих вікон на двокамерні або трикамерні склопакети суттєво зменшує тепловтрати. Повітря або інертний газ між склом погано проводить тепло (мала теплопровідність). Також важлива герметичність рам.</p>
+            </div>
+        </div>
+
+        <div class="method fade-in">
+            <div class="method-num">3</div>
+            <div class="method-content">
+                <h3>Утеплення дверей і щілин</h3>
+                <p>Ущільнювачі, додаткові утеплювачі на дверях, замазка стиків і тріщин герметиками — прості, але дуже ефективні заходи. Через двері та щілини втрачається багато тепла через конвекцію.</p>
+            </div>
+        </div>
+
+        <div class="method fade-in">
+            <div class="method-num">4</div>
+            <div class="method-content">
+                <h3>Утеплення даху та горища</h3>
+                <p>Оскільки тепле повітря піднімається вгору, якісне утеплення стелі та горища критично важливе. Використовують мінеральну вату, ековату, пінополістирол тощо.</p>
+            </div>
+        </div>
+
+        <div class="method fade-in">
+            <div class="method-num">5</div>
+            <div class="method-content">
+                <h3>Утеплення підлоги</h3>
+                <p>Тепла підлога, утеплювачі під покриттям, килими — все це зменшує втрати через підлогу і створює додатковий комфорт.</p>
+            </div>
+        </div>
+
+        <div class="method fade-in">
+            <div class="method-num">6</div>
+            <div class="method-content">
+                <h3>Розумне використання опалення та вентиляції</h3>
+                <p>Не перегрівати приміщення, встановлювати терморегулятори, правильно провітрювати (коротко, але інтенсивно), не закривати батареї меблями. Це дозволяє ефективніше використовувати вже згенероване тепло.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Physics connection -->
+    <section>
+        <div class="section-title fade-in">
+            <h2>Зв’язок з фізикою</h2>
+            <p>Як знання з 8 класу допомагають розуміти збереження тепла</p>
+        </div>
+
+        <div class="info-grid">
+            <div class="info-text fade-in">
+                <h3>Види теплопередачі</h3>
+                <p>Тепло може передаватися трьома способами:</p>
+                <ul>
+                    <li><strong>Теплопровідність</strong> — через безпосередній контакт частинок (стіни, вікна)</li>
+                    <li><strong>Конвекція</strong> — потоками повітря або рідини (щілини, вентиляція)</li>
+                    <li><strong>Випромінювання</strong> — інфрачервоними променями</li>
+                </ul>
+                <p style="margin-top:1rem;">Теплоізоляційні матеріали погано проводять тепло, тому й утримують його всередині приміщення.</p>
+            </div>
+            <div class="visual-box fade-in">
+                <div style="font-size:2.8rem; margin-bottom:0.5rem;">🧱 ↔ 💨</div>
+                <div class="label" style="font-size:1.2rem; font-weight:700; color:var(--primary-dark);">Хто краще зберігає тепло?</div>
+                <p style="margin-top:1rem; color:var(--text-light); font-size:0.95rem; text-align:left;">
+                    <strong>Погано проводять тепло:</strong> повітря, мінеральна вата, пінопласт, дерево, хутро<br><br>
+                    <strong>Добре проводять тепло:</strong> метали, скло, бетон
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Practical tips -->
+    <section id="porady">
+        <div class="section-title fade-in">
+            <h2>Практичні поради для дому</h2>
+            <p>Що можна зробити вже сьогодні, щоб зберегти тепло</p>
+        </div>
+
+        <div class="tips">
+            <div class="tip fade-in">
+                <h4>🪟 Перевір вікна</h4>
+                <p>Заклей щілини, постав ущільнювачі або використовуй теплозберігаючу плівку на зиму.</p>
+            </div>
+            <div class="tip fade-in">
+                <h4>🚪 Утеплити двері</h4>
+                <p>Встанови гумові або поролонові ущільнювачі по периметру дверей.</p>
+            </div>
+            <div class="tip fade-in">
+                <h4>🌡️ Контролюй температуру</h4>
+                <p>Оптимальна температура в кімнаті — 20–22°C. Кожен зайвий градус збільшує витрати.</p>
+            </div>
+            <div class="tip fade-in">
+                <h4>🛋️ Не закривай батареї</h4>
+                <p>Меблі, штори та довгі покривала заважають теплу поширюватися в кімнаті.</p>
+            </div>
+            <div class="tip fade-in">
+                <h4>🌬️ Правильно провітрюй</h4>
+                <p>Краще відкрити вікна на 5–10 хвилин повністю, ніж тримати кватирку годинами.</p>
+            </div>
+            <div class="tip fade-in">
+                <h4>🛏️ Використовуй килими</h4>
+                <p>Килим на підлозі зменшує відчуття холоду і трохи знижує тепловтрати.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quiz -->
+    <section id="test">
+        <div class="section-title fade-in">
+            <h2>Перевірка знань</h2>
+            <p>Пройди короткий тест і перевір, як добре ти засвоїв матеріал</p>
+        </div>
+
+        <div class="quiz-container fade-in">
+            <div id="quiz">
+                <div class="quiz-question" id="question"></div>
+                <div class="quiz-options" id="options"></div>
+                <div class="quiz-result" id="result"></div>
+                <div class="quiz-nav">
+                    <button class="quiz-btn" id="prevBtn" disabled>← Попереднє</button>
+                    <button class="quiz-btn" id="nextBtn">Наступне →</button>
+                </div>
+                <div style="text-align:center; margin-top:1.5rem; color:var(--text-light); font-weight:600;" id="progress"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Conclusion -->
+    <section id="vysnovok">
+        <div class="conclusion fade-in">
+            <h2>Висновок</h2>
+            <p>Зберігання тепла в приміщеннях — це не лише економія грошей, а й турбота про довкілля. Зменшуючи тепловтрати, ми використовуємо менше палива, менше забруднюємо повітря і зберігаємо природні ресурси.</p>
+            <p>Найефективніший підхід — <strong>комплексний</strong>: утеплювати стіни, встановлювати сучасні вікна, герметизувати щілини та правильно користуватися опаленням.</p>
+            <p style="font-size:1.3rem; margin-top:1.5rem;">🔥 Тепло — цінний ресурс. Бережімо його!</p>
+        </div>
+    </section>
+
+    <footer>
+        <p>Навчальний проєкт з фізики • 8 клас</p>
+        <p style="margin-top:0.5rem;"><strong>Способи зберігання тепла в приміщеннях</strong></p>
+        <p style="margin-top:1rem; font-size:0.85rem;">Матеріали підготовлено на основі шкільної програми з фізики</p>
+    </footer>
+
+    <script>
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Intersection Observer for animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    // Animate loss bars
+                    if (entry.target.querySelector('.loss-fill')) {
+                        entry.target.querySelectorAll('.loss-fill').forEach(bar => {
+                            bar.style.width = bar.dataset.width;
+                        });
+                    }
+                }
+            });
+        }, { threshold: 0.15 });
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Active nav link
+        const sections = document.querySelectorAll('section, .hero');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (scrollY >= sectionTop - 150) {
+                    current = section.getAttribute('id');
+                }
+            });
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Quiz data
+        const questions = [
+            {
+                q: "Через які конструкції будинку втрачається найбільше тепла?",
+                options: ["Підлогу", "Стіни", "Стелю", "Двері"],
+                correct: 1
+            },
+            {
+                q: "Який матеріал найкраще підходить для утеплення стін?",
+                options: ["Метал", "Скло", "Мінеральна вата або пінополістирол", "Бетон"],
+                correct: 2
+            },
+            {
+                q: "Чому склопакети краще зберігають тепло, ніж звичайні вікна?",
+                options: [
+                    "Вони товстіші",
+                    "Між склом є повітря або газ з малою теплопровідністю",
+                    "Вони красивіші",
+                    "Вони пропускають більше світла"
+                ],
+                correct: 1
+            },
+            {
+                q: "Який вид теплопередачі відбувається через стіни?",
+                options: ["Тільки конвекція", "Тільки випромінювання", "Переважно теплопровідність", "Тільки випаровування"],
+                correct: 2
+            },
+            {
+                q: "Чому тепле повітря піднімається вгору?",
+                options: [
+                    "Тому що воно легше за холодне (конвекція)",
+                    "Тому що воно важче",
+                    "Через випромінювання",
+                    "Це випадковість"
+                ],
+                correct: 0
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+        let answered = false;
+
+        const questionEl = document.getElementById('question');
+        const optionsEl = document.getElementById('options');
+        const resultEl = document.getElementById('result');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const progressEl = document.getElementById('progress');
+
+        function loadQuestion() {
+            answered = false;
+            resultEl.classList.remove('show');
+            resultEl.textContent = '';
+            const q = questions[currentQuestion];
+            questionEl.textContent = (currentQuestion + 1) + '. ' + q.q;
+            optionsEl.innerHTML = '';
+            q.options.forEach((opt, i) => {
+                const div = document.createElement('div');
+                div.className = 'quiz-option';
+                div.textContent = opt;
+                div.onclick = () => selectOption(i);
+                optionsEl.appendChild(div);
+            });
+            prevBtn.disabled = currentQuestion === 0;
+            nextBtn.textContent = currentQuestion === questions.length - 1 ? 'Завершити' : 'Наступне →';
+            progressEl.textContent = `Питання ${currentQuestion + 1} з ${questions.length}`;
+        }
+
+        function selectOption(index) {
+            if (answered) return;
+            answered = true;
+            const q = questions[currentQuestion];
+            const options = optionsEl.querySelectorAll('.quiz-option');
+            options.forEach((opt, i) => {
+                if (i === q.correct) opt.classList.add('correct');
+                else if (i === index) opt.classList.add('wrong');
+            });
+            if (index === q.correct) {
+                score++;
+                resultEl.textContent = '✅ Правильно!';
+                resultEl.style.background = '#e8f5f3';
+                resultEl.style.color = '#2a9d8f';
+            } else {
+                resultEl.textContent = '❌ Неправильно. Правильна відповідь підсвічена зеленим.';
+                resultEl.style.background = '#fde8ea';
+                resultEl.style.color = '#e63946';
+            }
+            resultEl.classList.add('show');
+        }
+
+        nextBtn.onclick = () => {
+            if (currentQuestion < questions.length - 1) {
+                currentQuestion++;
+                loadQuestion();
+            } else {
+                // Finish
+                questionEl.textContent = 'Тест завершено!';
+                optionsEl.innerHTML = '';
+                resultEl.classList.add('show');
+                resultEl.style.background = '#fff5eb';
+                resultEl.style.color = '#e85d04';
+                resultEl.innerHTML = `🎉 Твій результат: <strong>${score} з ${questions.length}</strong><br>
+                    ${score === questions.length ? 'Відмінно! Ти справжній експерт зі збереження тепла!' :
+                      score >= 3 ? 'Добре! Ти добре розбираєшся в темі.' :
+                      'Спробуй ще раз — перечитай матеріал і пройди тест знову.'}`;
+                nextBtn.style.display = 'none';
+                prevBtn.style.display = 'none';
+                progressEl.textContent = '';
+            }
+        };
+
+        prevBtn.onclick = () => {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                loadQuestion();
+            }
+        };
+
+        loadQuestion();
+    </script>
+</body>
+</html>
